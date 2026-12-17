@@ -1,0 +1,20 @@
+[general]
+theme = "light"
+
+[[account]]
+label = "Home"
+email = "alex@home.example"
+name = "Alex Winter"
+user = "alex@home.example"
+signature = "Alex"
+imap = "127.0.0.1:11143 none"
+smtp = "127.0.0.1:11025 none"
+
+[[account]]
+label = "Studio North"
+email = "alex@studio-north.example"
+name = "Alex Winter"
+user = "alex@studio-north.example"
+signature = "Alex Winter\nStudio North"
+imap = "127.0.0.1:12143 none"
+smtp = "127.0.0.1:12025 none"

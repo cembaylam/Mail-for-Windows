@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Only runs the UI unit tests. The UI itself needs no build step and no packages.",
+  "scripts": { "test": "node ui-tests/run.js" }
+}

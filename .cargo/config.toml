@@ -1,0 +1,8 @@
+# This app is built for and runs on one machine: use everything its CPU (Zen 3, AVX2) offers.
+[build]
+target = "x86_64-pc-windows-msvc"
+rustflags = ["-C", "target-cpu=native", "-C", "target-feature=+crt-static"]
+
+[env]
+# SQLite and other C code get the same treatment.
+CFLAGS_x86_64_pc_windows_msvc = "/arch:AVX2 /O2"

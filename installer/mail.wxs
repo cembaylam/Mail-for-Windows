@@ -1,0 +1,45 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- Installs for the current user only, so Windows does not ask for administrator rights. -->
+  <Package Name="Mail" Manufacturer="Mail for Windows" Version="$(Version)" Language="1033" Scope="perUser"
+           UpgradeCode="6C0B0C0E-5B7B-4A53-9C38-2E6C7A0D4F11" InstallerVersion="500">
+    <SummaryInformation Description="Mail for Windows" />
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of Mail is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="MailIcon" SourceFile="$(Root)\app\icons\icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="MailIcon" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs">
+        <Directory Id="AppDir" Name="Mail for Windows" />
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Main">
+      <Component Id="App" Directory="AppDir" Guid="B8D7A5C2-11F4-4B67-8E0B-6E7B3A0C5D21">
+        <RegistryValue Root="HKCU" Key="Software\Mail for Windows" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+        <File Id="MailExe" Source="$(Exe)" />
+        <Shortcut Id="StartMenu" Directory="ProgramMenuFolder" Name="Mail" Description="Mail" Target="[#MailExe]" WorkingDirectory="AppDir" Icon="MailIcon" />
+        <RemoveFolder Id="RemoveApp" Directory="AppDir" On="uninstall" />
+        <RemoveFolder Id="RemovePrograms" Directory="ProgramsDir" On="uninstall" />
+      </Component>
+
+      <!-- Lets people choose Mail for mailto: links under Settings > Default apps. Changes no default by itself. -->
+      <Component Id="Mailto" Directory="AppDir" Guid="3F0E9D54-7C1A-4E0D-A0B7-93C1F5B2E842">
+        <RegistryValue Root="HKCU" Key="Software\RegisteredApplications" Name="Mail for Windows" Type="string" Value="Software\Mail for Windows\Capabilities" KeyPath="yes" />
+        <RegistryKey Root="HKCU" Key="Software\Mail for Windows\Capabilities">
+          <RegistryValue Name="ApplicationName" Type="string" Value="Mail" />
+          <RegistryValue Name="ApplicationDescription" Type="string" Value="A fast mail client" />
+          <RegistryValue Key="UrlAssociations" Name="mailto" Type="string" Value="MailForWindows.mailto" />
+        </RegistryKey>
+        <RegistryKey Root="HKCU" Key="Software\Classes\MailForWindows.mailto" ForceDeleteOnUninstall="yes">
+          <RegistryValue Type="string" Value="Mail" />
+          <RegistryValue Name="URL Protocol" Type="string" Value="" />
+          <RegistryValue Key="DefaultIcon" Type="string" Value="[#MailExe],0" />
+          <RegistryValue Key="shell\open\command" Type="string" Value="&quot;[#MailExe]&quot; &quot;%1&quot;" />
+        </RegistryKey>
+      </Component>
+    </Feature>
+  </Package>
+</Wix>

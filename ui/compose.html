@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>New Message</title>
+  <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/compose.css">
+</head>
+<body>
+  <div id="write">
+    <div id="bar"></div>
+    <div id="paper">
+      <div id="head"></div>
+      <div id="format" hidden></div>
+      <iframe id="editor" title="Message text" sandbox="allow-same-origin"></iframe>
+      <div id="attached"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="js/compose.js"></script>
+</body>
+</html>

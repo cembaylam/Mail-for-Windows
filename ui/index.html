@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mail</title>
+  <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div id="app">
+    <nav id="sidebar" aria-label="Mailboxes">
+      <div id="folders"></div>
+      <div id="status"></div>
+    </nav>
+    <section id="listpane" aria-label="Messages">
+      <div class="bar" id="listhead">
+        <div class="h"><div id="title"></div><div id="subtitle"></div></div>
+        <button class="tool" id="filter" title="Filter"></button>
+      </div>
+      <div id="problem"></div>
+      <div id="scope" hidden></div>
+      <div id="rows" tabindex="0" role="listbox" aria-multiselectable="true"><div id="canvas"></div></div>
+    </section>
+    <main id="reader">
+      <div class="bar" id="tools"></div>
+      <div id="thread" tabindex="-1"></div>
+    </main>
+    <div class="grip" id="grip1"></div>
+    <div class="grip" id="grip2"></div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
