@@ -80,7 +80,7 @@ const RECEIPT: &str = r##"<div style="font-family:Arial,sans-serif;max-width:520
 fn fill_home(s: &mut mail_testserver::State, me: &str, extra: i64) {
     let t = now();
     let m = |id, reply_to, from, subject, date| Mail { id, reply_to, from, to: me, cc: "", subject, date };
-    let icon: &[u8] = include_bytes!("../../../../app/icons/icon.png");
+    let sketch: &[u8] = include_bytes!("../../assets/garden-house.png");
     let maya = "Maya Lindqvist <maya@lindqvist.example>";
     let theo = "Theo Okafor <theo.okafor@studio-north.example>";
 
@@ -98,8 +98,8 @@ fn fill_home(s: &mut mail_testserver::State, me: &str, extra: i64) {
 
     s.add("INBOX", m("n1", "", "The Slow Kitchen <letters@slowkitchen.example>", "Seven soups for the darkest week of the year", t - 2 * HOUR).html(NEWSLETTER), &[], t - 2 * HOUR);
     s.add("INBOX", m("p1", "", "Elif Aydın <elif@aydin-architects.example>", "=?utf-8?B?R2FyZGVuIGhvdXNlIOKAkyBmaW5hbCBkcmF3aW5ncw==?=", t - 4 * HOUR).with_files(
-        "<div>Hello,</div><div><br></div><div>here are the final drawings for the garden house. The north window is now 20 cm wider, as we discussed, and the roof overhang covers the bench.</div><div><br></div><div><img src=\"cid:sketch@demo\" width=\"180\" alt=\"Sketch\"></div><div><br></div><div>If you are happy with them, I will send everything to the carpenter on Monday.</div><div><br></div><div>Best wishes,<br>Elif</div>",
-        &[("sketch.png", "image/png", "sketch@demo", icon), ("Garden House – Plans.pdf", "application/pdf", "", &[37; 418_000]), ("Costs.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "", &[80; 23_400]), ("north-side.png", "image/png", "", icon)],
+        "<div>Hello,</div><div><br></div><div>here are the final drawings for the garden house. The north window is now 20 cm wider, as we discussed, and the roof overhang covers the bench.</div><div><br></div><div><img src=\"cid:sketch@demo\" width=\"340\" alt=\"Sketch\"></div><div><br></div><div>If you are happy with them, I will send everything to the carpenter on Monday.</div><div><br></div><div>Best wishes,<br>Elif</div>",
+        &[("sketch.png", "image/png", "sketch@demo", sketch), ("Garden House – Plans.pdf", "application/pdf", "", &[37; 418_000]), ("Costs.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "", &[80; 23_400]), ("north-side.png", "image/png", "", sketch)],
     ), &["\\Flagged", "\\Seen"], t - 4 * HOUR);
     s.add("INBOX", m("t1", "", "Northern Rail <tickets@northernrail.example>", "Your tickets for Friday", t - 7 * HOUR).with_files(RECEIPT, &[("tickets.pdf", "application/pdf", "", &[37; 88_000])]), &["\\Seen"], t - 7 * HOUR);
     s.add("INBOX", m("d1", "", "Dad <henrik@lindqvist.example>", "The old photo album", t - DAY - 5 * HOUR).text("I found the album from the summer at the lake, the one with the red canoe. I am scanning the pages this week.\n\nYour mother says you were braver then. I say you just could not read the warning signs yet.\n\nCall us on Sunday?\n\nDad"), &["\\Seen", "\\Answered"], t - DAY - 5 * HOUR);
